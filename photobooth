@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vintage Newspaper Photobooth</title>
+    <style>
+        :root {
+            --bg-color: #f4f1ea;
+            --text-color: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #222;
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: 'Georgia', serif;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            max-width: 1200px;
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .booth-box {
+            background: #333;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            flex: 1;
+            min-width: 320px;
+            max-width: 450px;
+        }
+
+        video {
+            width: 100%;
+            background: #000;
+            border-radius: 4px;
+            transform: scaleX(-1);
+        }
+
+        .controls {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        button {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+
+        button:hover { background: #d35400; }
+        button:disabled { background: #7f8c8d; cursor:not-allowed; }
+
+        .options-group {
+            text-align: left;
+            background: #444;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        label { display: block; margin-bottom: 5px; font-size: 14px;}
+
+        select, input {
+            width: 100%;
+            padding: 8px;
+            background: #222;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .preview-box {
+            flex: 1;
+            min-width: 320px;
+            max-width: 450px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        canvas { display: none; }
+
+        #output-img {
+            max-width: 100%;
+            border: 8px solid #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            background: var(--bg-color);
+            display: none;
+        }
+
+        .countdown {
+            font-size: 48px;
+            color: #e74c3c;
+            font-weight: bold;
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-shadow: 2px 2px #000;
+            display: none;
+        }
+        
+        .video-container { position: relative; }
+
+        /* Notifikasi Error Kustom */
+        .error-msg {
+            background: #c0392b;
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 12px;
+            display: none;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📰 VINTAGE SNAP BOOTH 📰</h1>
+
+    <div class="container">
+        <div class="booth-box">
+            <div id="error-box" class="error-msg"></div>
+
+            <div class="video-container">
+                <video id="video" autoplay playsinline></video>
+                <div id="countdown" class="countdown">3</div>
+            </div>
+            
+            <div class="controls">
+                <button id="start-cam-btn" style="background:#2980b9;">1. IZINKAN / AKTIFKAN KAMERA</button>
+                <button id="capture-btn" disabled style="background:#d35400;">2. AMBIL 4 FOTO</button>
+                
+                <div class="options-group">
+                    <label>Tema Filter:</label>
+                    <select id="filter-select">
+                        <option value="vintage-bw">Koran Jadul (B&W High Contrast)</option>
+                        <option value="sepia">Classic Sepia</option>
+                        <option value="cyberpunk">Cyberpunk Newspaper (Neon)</option>
+                        <option value="normal">Normal / Berwarna</option>
+                    </select>
+                </div>
+
+                <div class="options-group">
+                    <label>Pilih Stiker Headline:</label>
+                    <select id="sticker-select">
+                        <option value="BREAKING NEWS">BREAKING NEWS</option>
+                        <option value="RISK IT ALL !">RISK IT ALL !</option>
+                        <option value="THE ROMANTIC">THE ROMANTIC</option>
+                        <option value="LOCAL ICON SPOTTED">LOCAL ICON SPOTTED</option>
+                    </select>
+                </div>
+
+                <div class="options-group">
+                    <label>Custom Teks Baris Atas:</label>
+                    <input type="text" id="custom-text" value="DAILY MEMORIES">
+                </div>
+
+                <button id="download-btn" style="background:#27ae60;" disabled>UNDUH HASIL</button>
+            </div>
+        </div>
+
+        <div class="preview-box">
+            <h3 style="margin-top:0;">Hasil Cetakan Koran:</h3>
+            <canvas id="canvas" width="600" height="1
